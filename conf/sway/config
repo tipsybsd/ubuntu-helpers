@@ -181,8 +181,9 @@ mode "resize" {
 bindsym --to-code $mod+r mode "resize"
 
 ### Правила окон: к столам ничего не прибиваем — окна остаются там, куда их
-### перенесли. Gimp — плавающее.
+### перенесли. Gimp — плавающее. Flameshot — оверлей скриншота.
 for_window [app_id="gimp"] floating enable
+for_window [app_id="flameshot"] floating enable
 
 ### Панель — waybar сверху, dwm-стиль: все столы 1–10 видны всегда,
 ### активный залит, клик по тегу переключает. Запускается юнитом
