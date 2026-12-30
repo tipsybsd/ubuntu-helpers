@@ -13,7 +13,8 @@
 | `conf/sway/audio-menu.sh` | Win+A — меню выбора системного устройства вывода/ввода звука (wpctl + wofi) |
 | `conf/sway/layout-indicator.sh` | индикатор раскладки EN/RU для waybar |
 | `conf/waybar/` | панель: dwm-стайл теги (пустые тусклые, с окнами — циан, активный — розовый), часы с секундами, трей |
-| `conf/foot/foot.ini` | терминал foot, киберпанк-палитра |
+| `conf/foot/foot.ini` | терминал foot, киберпанк-палитра и розовый курсор |
+| `conf/zsh/cyberpunk-prompt.zsh` | промпт zsh: неоновая рамка, git-ветка, ✗ при ошибке |
 | `conf/wofi/style.css` | лаунчер wofi в тон |
 | `conf/swaylock/config` | экран блокировки в тон |
 | `conf/systemd/user/waybar.service` | waybar под systemd с автоперезапуском |
