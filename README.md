@@ -35,7 +35,8 @@
 ```
 
 Пакеты (Ubuntu 24.04): `sway swaylock swayidle waybar wofi foot grim slurp
-wl-clipboard brightnessctl` (+ `fonts-jetbrains-mono` для терминала).
+wl-clipboard brightnessctl flameshot xdg-desktop-portal-wlr`
+(+ `fonts-jetbrains-mono` для терминала).
 
 После установки: выход из сеанса → в GDM шестерёнка → **Sway**.
 
