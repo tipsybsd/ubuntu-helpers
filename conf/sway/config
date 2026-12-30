@@ -201,6 +201,9 @@ exec sh -c 'until DISPLAY=:0 xdpyinfo >/dev/null 2>&1; do sleep 1; done; DISPLAY
 # Панель waybar — под systemd с автоперезапуском (юнит ~/.config/systemd/user/waybar.service).
 # Сначала импортируем WAYLAND_DISPLAY в systemd, иначе waybar под юнитом не найдёт композитор.
 exec systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP && systemctl --user start waybar
+# Экспорт окружения в DBus: без этого не работают диалоги разблокировки ключей
+# (gcr-prompter "cannot open display") и часть порталов
+exec dbus-update-activation-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK
 # Блокировка после 10 минут простоя и перед сном
 exec swayidle -w \
     timeout 600 'swaylock -f' \
