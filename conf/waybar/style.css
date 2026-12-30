@@ -1,0 +1,60 @@
+/* Киберпанк: неон на фиолетово-чёрном.
+   фон #0d0221, неон-розовый #ff2a6d, неон-циан #05d9e8, фиолет #7700a3, жёлтый #fcee0a */
+* {
+    font-family: monospace;
+    font-size: 12px;
+    min-height: 0;
+}
+window#waybar {
+    background: #0d0221;
+    color: #a5f0ff;
+    border-bottom: 2px solid #05d9e8;
+}
+/* dwm-стиль: теги с окнами — циановые, пустые (persistent) — тусклые,
+   активный — неон-розовый блок */
+#workspaces button {
+    padding: 0 10px;
+    background: transparent;
+    color: #05d9e8;
+    border-radius: 0;
+    box-shadow: none;
+}
+#workspaces button.persistent {
+    color: #4a3a6a;
+}
+#workspaces button:hover {
+    background: #7700a3;
+    color: #d1f7ff;
+}
+#workspaces button.focused {
+    background: #ff2a6d;
+    color: #0d0221;
+}
+/* стол открыт на другом мониторе */
+#workspaces button.visible {
+    color: #05d9e8;
+}
+#workspaces button.urgent {
+    background: #fcee0a;
+    color: #0d0221;
+}
+#custom-layout {
+    padding: 0 8px;
+    color: #fcee0a;
+    font-weight: bold;
+}
+#clock {
+    padding: 0 10px;
+    color: #ff2a6d;
+}
+#cpu, #memory {
+    padding: 0 10px;
+    color: #05d9e8;
+}
+#pulseaudio, #tray {
+    padding: 0 10px;
+}
+#mode {
+    padding: 0 10px;
+    color: #fcee0a;
+}

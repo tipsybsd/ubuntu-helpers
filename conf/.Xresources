@@ -1,0 +1,23 @@
+! Адаптация моего OpenBSD Xresources (github.com/tipsybsd/openbsd-helpers)
+! под Linux/sway: bitmap-шрифт misc-fixed при дробном масштабе XWayland
+! мутный, поэтому XFT-шрифт DejaVu Sans Mono с полной кириллицей.
+
+! ===== xterm — шрифт и локаль
+XTerm*faceName      : DejaVu Sans Mono
+XTerm*faceSize      : 28
+XTerm*utf8          : 2
+XTerm*locale        : true
+XTerm*vt100.utf8Fonts : true
+
+! ===== xterm — цвета (киберпанк, в тон foot/sway)
+XTerm*background    : #0d0221
+XTerm*foreground    : #d1f7ff
+
+! ===== xterm — привычные настройки из OpenBSD-конфига
+XTerm*selectToClipboard : true
+XTerm*borderWidth       : 0
+XTerm*internalBorder    : 2
+XTerm*termName          : xterm-256color
+XTerm*vt100.metaSendsEscape : true
+XTerm*vt100.saveLines   : 10240
+XTerm*vt100.scrollBar   : false

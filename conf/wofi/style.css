@@ -1,0 +1,17 @@
+/* wofi (Win+P, Win+A) — киберпанк */
+window {
+    background-color: rgba(13, 2, 33, 0.93);
+    border: 2px solid #05d9e8;
+}
+#input {
+    background-color: #1a0b2e;
+    border: 1px solid #7700a3;
+    color: #d1f7ff;
+}
+#entry {
+    color: #a5f0ff;
+}
+#entry:selected {
+    background-color: #ff2a6d;
+    color: #0d0221;
+}

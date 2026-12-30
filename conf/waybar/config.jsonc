@@ -1,0 +1,43 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "modules-left": ["sway/workspaces"],
+    "modules-right": ["tray", "custom/layout", "pulseaudio", "cpu", "memory", "clock"],
+
+    // Индикатор раскладки клавиатуры
+    "custom/layout": {
+        "exec": "~/.config/sway/layout-indicator.sh",
+        "interval": 1
+    },
+
+    // dwm-стиль: все столы видны всегда на обоих мониторах,
+    // активный подсвечен, клик по цифре переключает
+    "sway/workspaces": {
+        "all-outputs": true,
+        "disable-scroll": true,
+        "format": "{name}",
+        "persistent-workspaces": {
+            "1:term": [], "2:dev": [], "3:web": [], "4:web": [], "5:web": [],
+            "6:web": [], "7:misc": [], "8:vnc": [], "9:msg": [], "aux": []
+        }
+    },
+
+    "clock": {
+        "format": "{:%d.%m %H:%M:%S}",
+        "tooltip-format": "{:%Y-%m-%d}"
+    },
+    "cpu": {
+        "format": "CPU {usage}%"
+    },
+    "memory": {
+        "format": "RAM {percentage}%"
+    },
+    "pulseaudio": {
+        "format": "VOL {volume}%",
+        "format-muted": "MUTE"
+    },
+    "tray": {
+        "spacing": 8
+    }
+}

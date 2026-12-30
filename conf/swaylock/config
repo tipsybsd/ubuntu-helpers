@@ -1,0 +1,11 @@
+# Блокировка экрана — киберпанк
+color=0d0221
+inside-color=1a0b2e
+ring-color=7700a3
+key-hl-color=05d9e8
+bs-hl-color=ff2a6d
+text-color=d1f7ff
+text-caps-lock-color=fcee0a
+font=monospace
+font-size=28
+indicator-idle-visible

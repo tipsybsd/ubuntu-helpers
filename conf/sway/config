@@ -1,0 +1,209 @@
+# Sway — конфиг для двух 4K-мониторов, раскладка us/ru.
+
+### Ввод
+input type:keyboard {
+    xkb_layout us,ru
+    xkb_options grp:win_space_toggle
+}
+input type:touchpad {
+    tap enabled
+    dwt enabled
+}
+input * {
+    accel_profile flat
+}
+
+### Мониторы: DP-2 слева, DP-1 справа (как в GNOME).
+### Масштаб 1.1 — компромисс: элементы компактнее, чем при 1.25, текст на 4K ещё читаем.
+### Логическая ширина каждого: 3840/1.1 ≈ 3491, DP-1 начинается с x=3491.
+output DP-2 pos 0 0 scale 1.1
+output DP-1 pos 3491 0 scale 1.1
+
+### Оформление — киберпанк: неон на фиолетово-чёрном
+### фон #0d0221, неон-розовый #ff2a6d, неон-циан #05d9e8, фиолет #7700a3, жёлтый #fcee0a
+font pango:monospace 10
+output * bg #0d0221 solid_color
+default_border pixel 1
+default_floating_border pixel 1
+client.focused          #05d9e8 #1a0b2e #d1f7ff #ff2a6d #05d9e8
+client.focused_inactive #7700a3 #0d0221 #a58fd8 #7700a3 #7700a3
+client.unfocused        #7700a3 #0d0221 #a58fd8 #7700a3 #7700a3
+client.urgent           #fcee0a #0d0221 #fcee0a #fcee0a #fcee0a
+# Фокус по следу мыши; убрать, если мешает
+focus_follows_mouse yes
+# Курсор: системный дефолт — breeze (KDE), возвращаю Yaru как в GNOME
+seat * xcursor_theme Yaru 32
+seat * hide_cursor 600000
+
+set $term foot
+set $menu wofi --show drun
+set $mod Mod4
+
+### Горячие клавиши
+bindsym --to-code $mod+Return exec $term
+# Firefox по профилям
+bindsym --to-code $mod+e exec firefox -P red
+bindsym --to-code $mod+Shift+e exec firefox -P work
+bindsym --to-code $mod+Shift+w exec firefox -P blue
+# Файловый менеджер
+bindsym --to-code $mod+n exec nautilus
+# dwm-привычки: Shift+Enter — тоже терминал, j/k — фокус, h/l — ширина
+bindsym --to-code $mod+Shift+Return exec $term
+bindsym --to-code $mod+j focus down
+bindsym --to-code $mod+k focus up
+bindsym --to-code $mod+h resize shrink width 40 px
+bindsym --to-code $mod+l resize grow width 40 px
+# dwm: запятая/точка — соседний монитор, с Shift — перенести окно туда
+bindsym --to-code $mod+comma focus output left
+bindsym --to-code $mod+period focus output right
+bindsym --to-code $mod+Shift+comma move container to output left
+bindsym --to-code $mod+Shift+period move container to output right
+bindsym --to-code $mod+p exec $menu
+# Выход из sway как в dwm: мгновенно, без подтверждения
+bindsym --to-code $mod+Shift+q exit
+
+# Фокус
+bindsym --to-code $mod+Left focus left
+bindsym --to-code $mod+Down focus down
+bindsym --to-code $mod+Up focus up
+bindsym --to-code $mod+Right focus right
+bindsym --to-code $mod+Shift+Left move left
+bindsym --to-code $mod+Shift+Down move down
+bindsym --to-code $mod+Shift+Up move up
+bindsym --to-code $mod+Shift+Right move right
+
+# Переключение фокуса между мониторами
+bindsym --to-code $mod+Ctrl+Right focus output right
+bindsym --to-code $mod+Ctrl+Left focus output left
+
+# Контейнеры
+bindsym --to-code $mod+b splith
+bindsym --to-code $mod+v splitv
+bindsym --to-code $mod+f fullscreen toggle
+bindsym --to-code $mod+s layout stacking
+bindsym --to-code $mod+w layout tabbed
+bindsym --to-code $mod+Shift+space floating toggle
+# Win+Пробел занят переключением раскладки (см. xkb_options выше)
+floating_modifier $mod
+
+# Звук: быстрый выбор системного устройства вывода/ввода (меню wofi)
+bindsym --to-code $mod+a exec ~/.config/sway/audio-menu.sh
+# Родитель/потомок
+bindsym --to-code $mod+Shift+a focus parent
+
+# Рабочие столы 1..5 — на левый монитор, 6..0 — на правый
+# Теги как в dwm: term dev web×4 misc vnc msg (+ запасной 10-й)
+set $ws1 "1:term"
+set $ws2 "2:dev"
+set $ws3 "3:web"
+set $ws4 "4:web"
+set $ws5 "5:web"
+set $ws6 "6:web"
+set $ws7 "7:misc"
+set $ws8 "8:vnc"
+set $ws9 "9:msg"
+# Правый монитор (DP-1, основной) — теги 1–9, левый (DP-2) — один постоянный стол aux
+workspace $ws1 output DP-1
+workspace $ws2 output DP-1
+workspace $ws3 output DP-1
+workspace $ws4 output DP-1
+workspace $ws5 output DP-1
+workspace $ws6 output DP-1
+workspace $ws7 output DP-1
+workspace $ws8 output DP-1
+workspace $ws9 output DP-1
+workspace aux output DP-2
+bindsym --to-code $mod+Tab workspace back_and_forth
+bindsym --to-code $mod+1 workspace $ws1
+bindsym --to-code $mod+2 workspace $ws2
+bindsym --to-code $mod+3 workspace $ws3
+bindsym --to-code $mod+4 workspace $ws4
+bindsym --to-code $mod+5 workspace $ws5
+bindsym --to-code $mod+6 workspace $ws6
+bindsym --to-code $mod+7 workspace $ws7
+bindsym --to-code $mod+8 workspace $ws8
+bindsym --to-code $mod+9 workspace $ws9
+# Альтернативное переключение столов — Ctrl+Alt+цифра
+bindsym --to-code Ctrl+Alt+1 workspace $ws1
+bindsym --to-code Ctrl+Alt+2 workspace $ws2
+bindsym --to-code Ctrl+Alt+3 workspace $ws3
+bindsym --to-code Ctrl+Alt+4 workspace $ws4
+bindsym --to-code Ctrl+Alt+5 workspace $ws5
+bindsym --to-code Ctrl+Alt+6 workspace $ws6
+bindsym --to-code Ctrl+Alt+7 workspace $ws7
+bindsym --to-code Ctrl+Alt+8 workspace $ws8
+bindsym --to-code Ctrl+Alt+9 workspace $ws9
+bindsym --to-code $mod+Shift+1 move container to workspace $ws1
+bindsym --to-code $mod+Shift+2 move container to workspace $ws2
+bindsym --to-code $mod+Shift+3 move container to workspace $ws3
+bindsym --to-code $mod+Shift+4 move container to workspace $ws4
+bindsym --to-code $mod+Shift+5 move container to workspace $ws5
+bindsym --to-code $mod+Shift+6 move container to workspace $ws6
+bindsym --to-code $mod+Shift+7 move container to workspace $ws7
+bindsym --to-code $mod+Shift+8 move container to workspace $ws8
+bindsym --to-code $mod+Shift+9 move container to workspace $ws9
+
+# Перетащить рабочую область на соседний монитор
+bindsym --to-code $mod+Shift+Ctrl+Right move workspace to output right
+bindsym --to-code $mod+Shift+Ctrl+Left move workspace to output left
+
+# Перезагрузка конфига и выход (Win+Shift+Q — dwm-стиль, мгновенно)
+bindsym --to-code $mod+Shift+c kill
+bindsym --to-code $mod+Shift+r reload
+
+# Скриншоты: Print — область в файл, Shift+Print — весь экран, Ctrl+Print — область в буфер обмена
+bindsym --to-code Print exec grim -g "$(slurp)" ~/Pictures/screen-$(date +%Y%m%d-%H%M%S).png && notify-send -t 1500 'Снимок' 'сохранён в ~/Pictures'
+bindsym --to-code Shift+Print exec grim ~/Pictures/screen-$(date +%Y%m%d-%H%M%S).png && notify-send -t 1500 'Снимок' 'сохранён в ~/Pictures'
+bindsym --to-code Ctrl+Print exec grim -g "$(slurp)" - | wl-copy -t image/png && notify-send -t 1500 'Снимок' 'в буфере обмена'
+
+# Блокировка и ждущий режим
+bindsym --to-code $mod+Shift+x exec swaylock -f
+bindsym --to-code $mod+Ctrl+l exec swaylock -f
+
+# Звук и яркость (клавиши клавиатуры)
+bindsym --to-code XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +5%
+bindsym --to-code XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -5%
+bindsym --to-code XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym --to-code XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
+bindsym --to-code XF86MonBrightnessUp exec brightnessctl set +5%
+bindsym --to-code XF86MonBrightnessDown exec brightnessctl set 5-%
+
+# Режим изменения размера ($mod+r)
+mode "resize" {
+    bindsym Left resize shrink width 40 px
+    bindsym Down resize grow height 40 px
+    bindsym Up resize shrink height 40 px
+    bindsym Right resize grow width 40 px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym --to-code $mod+r mode "resize"
+
+### Правила окон: к столам ничего не прибиваем — окна остаются там, куда их
+### перенесли. Gimp — плавающее.
+for_window [app_id="gimp"] floating enable
+
+### Панель — waybar сверху, dwm-стиль: все столы 1–10 видны всегда,
+### активный залит, клик по тегу переключает. Запускается юнитом
+### ~/.config/systemd/user/waybar.service (автоперезапуск при падении).
+
+### Автозапуск
+# Терминал с шпаргалкой при входе (q — закрыть)
+exec foot --title=Шпаргалка less ~/.config/sway/cheatsheet.md
+# Сеть: индикатор NetworkManager в трее панели
+exec nm-applet --indicator
+# Мессенджеры и джабер
+exec telegram-desktop
+exec mattermost-desktop
+exec pidgin
+# Xresources для xterm и прочих X-приложений (ждать XWayland)
+exec sh -c 'until DISPLAY=:0 xdpyinfo >/dev/null 2>&1; do sleep 1; done; DISPLAY=:0 xrdb -load ~/.Xresources'
+# Панель waybar — под systemd с автоперезапуском (юнит ~/.config/systemd/user/waybar.service).
+# Сначала импортируем WAYLAND_DISPLAY в systemd, иначе waybar под юнитом не найдёт композитор.
+exec systemctl --user import-environment WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP && systemctl --user start waybar
+# Блокировка после 10 минут простоя и перед сном
+exec swayidle -w \
+    timeout 600 'swaylock -f' \
+    timeout 630 'swaymsg "output * dpms off"' \
+    resume 'swaymsg "output * dpms on"' \
+    before-sleep 'swaylock -f'
