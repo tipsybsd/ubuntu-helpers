@@ -25,7 +25,8 @@
 
     "clock": {
         "format": "{:%d.%m %H:%M:%S}",
-        "tooltip-format": "{:%Y-%m-%d}"
+        "tooltip-format": "{:%Y-%m-%d}",
+        "interval": 1
     },
     "cpu": {
         "format": "CPU {usage}%"
