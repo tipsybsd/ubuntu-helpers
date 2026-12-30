@@ -99,8 +99,8 @@ set $ws3 "3:web"
 set $ws4 "4:web"
 set $ws5 "5:web"
 set $ws6 "6:web"
-set $ws7 "7:misc"
-set $ws8 "8:vnc"
+set $ws7 "7:files"
+set $ws8 "8:misc"
 set $ws9 "9:msg"
 # Правый монитор (DP-1, основной) — теги 1–9, левый (DP-2) — один постоянный стол aux
 workspace $ws1 output DP-1

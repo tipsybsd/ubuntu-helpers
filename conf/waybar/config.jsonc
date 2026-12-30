@@ -19,7 +19,7 @@
         "format": "{name}",
         "persistent-workspaces": {
             "1:term": [], "2:dev": [], "3:web": [], "4:web": [], "5:web": [],
-            "6:web": [], "7:misc": [], "8:vnc": [], "9:msg": [], "aux": []
+            "6:web": [], "7:files": [], "8:misc": [], "9:msg": [], "aux": []
         }
     },
 

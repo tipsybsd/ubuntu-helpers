@@ -5,7 +5,7 @@
 - Win+P — запуск программ (wofi; набрать имя, Enter)
 - Win+E / Win+Shift+E / Win+Shift+W — firefox: red / work / blue
 - Win+N — файловый менеджер (nautilus)
-- Win+цифра (или Ctrl+Alt+цифра) — рабочий стол: 1:term 2:dev 3–6:web 7:misc 8:vnc 9:msg
+- Win+цифра (или Ctrl+Alt+цифра) — рабочий стол: 1:term 2:dev 3–6:web 7:files 8:misc 9:msg
   (1–9 — правый (основной) монитор, aux — постоянный стол на левом; в панели видны все)
 - Win+Shift+цифра — отправить окно на стол
 - Win+Пробел — раскладка us/ru
