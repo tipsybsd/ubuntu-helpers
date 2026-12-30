@@ -22,8 +22,6 @@
 | `conf/.Xresources` | xterm: DejaVu Sans Mono, кириллица, utf8 |
 | `conf/.gtkrc-2.0` | тёмная тема для GTK2 (pidgin) |
 | `conf/telegram/cyberpunk.attheme` | тема Telegram в тон |
-| `conf/flameshot/flameshot.conf` | скриншоты с заморозкой кадра (Print), каталог и цвета |
-| `conf/xdg-desktop-portal/sway-portals.conf` | Screenshot/ScreenCast через wlr-портал — без него flameshot молча виснет |
 
 Палитра: фон `#0d0221`, неон-розовый `#ff2a6d`, неон-циан `#05d9e8`,
 фиолет `#7700a3`, жёлтый `#fcee0a`.
@@ -35,7 +33,6 @@
 ```
 
 Пакеты (Ubuntu 24.04): `sway swaylock swayidle waybar wofi foot grim slurp
-wl-clipboard brightnessctl flameshot xdg-desktop-portal-wlr`
 (+ `fonts-jetbrains-mono` для терминала).
 
 После установки: выход из сеанса → в GDM шестерёнка → **Sway**.

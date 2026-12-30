@@ -27,7 +27,6 @@ put conf/zsh/cyberpunk-prompt.zsh "$HOME/.config/zsh/cyberpunk-prompt.zsh"
 # подключить промпт в ~/.zshrc, если ещё не подключён
 grep -q "cyberpunk-prompt.zsh" "$HOME/.zshrc" 2>/dev/null || printf "\n# Промпт: киберпанк\n[ -f ~/.config/zsh/cyberpunk-prompt.zsh ] && source ~/.config/zsh/cyberpunk-prompt.zsh\n" >> "$HOME/.zshrc"
 put conf/wofi/style.css         "$HOME/.config/wofi/style.css"
-put conf/flameshot/flameshot.conf "$HOME/.config/flameshot/flameshot.conf"
 put conf/xdg-desktop-portal/sway-portals.conf "$HOME/.config/xdg-desktop-portal/sway-portals.conf"
 put conf/swaylock/config        "$HOME/.config/swaylock/config"
 put conf/systemd/user/waybar.service "$HOME/.config/systemd/user/waybar.service"
