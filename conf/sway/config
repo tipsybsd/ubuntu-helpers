@@ -152,8 +152,8 @@ bindsym --to-code $mod+Shift+c kill
 bindsym --to-code $mod+Shift+r reload
 
 # Скриншоты: Print — область в файл, Shift+Print — весь экран, Ctrl+Print — область в буфер обмена
-bindsym --to-code Print exec grim -g "$(slurp)" ~/Pictures/screen-$(date +%Y%m%d-%H%M%S).png && notify-send -t 1500 'Снимок' 'сохранён в ~/Pictures'
-bindsym --to-code Shift+Print exec grim ~/Pictures/screen-$(date +%Y%m%d-%H%M%S).png && notify-send -t 1500 'Снимок' 'сохранён в ~/Pictures'
+bindsym --to-code Print exec grim -g "$(slurp)" "$HOME/Изображения/Снимки экрана/Снимок экрана от $(date +'%Y-%m-%d %H-%M-%S').png" && notify-send -t 1500 'Снимок' 'сохранён в Изображения/Снимки экрана'
+bindsym --to-code Shift+Print exec grim "$HOME/Изображения/Снимки экрана/Снимок экрана от $(date +'%Y-%m-%d %H-%M-%S').png" && notify-send -t 1500 'Снимок' 'сохранён в Изображения/Снимки экрана'
 bindsym --to-code Ctrl+Print exec grim -g "$(slurp)" - | wl-copy -t image/png && notify-send -t 1500 'Снимок' 'в буфере обмена'
 
 # Блокировка и ждущий режим
