@@ -3,7 +3,14 @@
     "position": "top",
     "height": 24,
     "modules-left": ["sway/workspaces"],
-    "modules-right": ["tray", "custom/layout", "pulseaudio", "cpu", "memory", "clock"],
+    "modules-right": ["tray", "custom/layout", "pulseaudio", "cpu", "memory", "clock", "custom/power"],
+
+    // Кнопка питания: меню выключения/перезагрузки
+    "custom/power": {
+        "format": "⚡",
+        "on-click": "~/.config/sway/power-menu.sh",
+        "tooltip": false
+    },
 
     // Индикатор раскладки клавиатуры
     "custom/layout": {

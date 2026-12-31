@@ -47,6 +47,14 @@ window#waybar {
     padding: 0 10px;
     color: #ff2a6d;
 }
+#custom-power {
+    padding: 0 12px;
+    color: #ff2a6d;
+}
+#custom-power:hover {
+    background: #ff2a6d;
+    color: #0d0221;
+}
 #cpu, #memory {
     padding: 0 10px;
     color: #05d9e8;
