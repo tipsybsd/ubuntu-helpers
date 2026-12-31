@@ -3,6 +3,7 @@
 ## Главное (как в dwm)
 - Win+Enter / Win+Shift+Enter — терминал (foot)
 - Win+P — запуск программ (wofi; набрать имя, Enter)
+- Win+W — firefox (профиль по умолчанию)
 - Win+E / Win+Shift+E / Win+Shift+W — firefox: red / work / blue
 - Win+N — файловый менеджер (nautilus)
 - Win+цифра (или Ctrl+Alt+цифра) — рабочий стол: 1:term 2:dev 3–6:web 7:files 8:misc 9:msg

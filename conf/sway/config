@@ -42,6 +42,7 @@ set $mod Mod4
 ### Горячие клавиши
 bindsym --to-code $mod+Return exec $term
 # Firefox по профилям
+bindsym --to-code $mod+w exec firefox
 bindsym --to-code $mod+e exec firefox -P red
 bindsym --to-code $mod+Shift+e exec firefox -P work
 bindsym --to-code $mod+Shift+w exec firefox -P blue
@@ -81,7 +82,7 @@ bindsym --to-code $mod+b splith
 bindsym --to-code $mod+v splitv
 bindsym --to-code $mod+f fullscreen toggle
 bindsym --to-code $mod+s layout stacking
-bindsym --to-code $mod+w layout tabbed
+bindsym --to-code $mod+t layout tabbed
 bindsym --to-code $mod+Shift+space floating toggle
 # Win+Пробел занят переключением раскладки (см. xkb_options выше)
 floating_modifier $mod
